@@ -1,11 +1,39 @@
+import express from "express";
+import { buildSchema } from "graphql";
+import { graphqlHTTP } from "express-graphql";
 
-const http = require("http");
+const app = express();
 
-const server = http.createServer((req, res) => {
-    res.writeHead(200, { "Content-Type": "text/html" });
-    res.end("<h1>Welcome to FSD Workshop-I</h1>");
-});
+const students = [
+    { id: "1", name: "Aarav", age: 20, branch: "CSE" },
+    { id: "2", name: "Diya", age: 21, branch: "IT" }
+];
 
-server.listen(3000, () => {
-    console.log("Server running at http://localhost:3000");
+const schema = buildSchema(`
+    type Student {
+        id: ID
+        name: String
+        age: Int
+        branch: String
+    }
+
+    type Query {
+        students: [Student]
+        student(id: ID!): Student
+    }
+`);
+
+const root = {
+    students: () => students,
+    student: ({ id }) => students.find(s => s.id === id)
+};
+
+app.use("/graphql", graphqlHTTP({
+    schema: schema,
+    rootValue: root,
+    graphiql: true
+}));
+
+app.listen(4000, () => {
+    console.log("Server running at http://localhost:4000/graphql");
 });

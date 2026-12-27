@@ -1,10 +1,10 @@
-# Experiment 5: Implementing GET, POST, PUT and DELETE Routes in Node.js
+# Experiment 6: Express Server Serving Separate HTML Pages
 
 **Course:** FSD Workshop-I (25VA351) | **Branch:** ECE | **Session:** 2026–27  
 **Course Outcome:** CO3 | **Knowledge Level:** K3
 
 ## Aim / Problem statement
-Create Node.js routes that handle GET, POST, PUT and DELETE requests using the built-in HTTP module.
+Create an Express.js server that serves separate HTML files for `/`, `/about` and `/contact` using the `fs` module.
 
 ## Objectives
 - Understand and implement the experiment's core concept.

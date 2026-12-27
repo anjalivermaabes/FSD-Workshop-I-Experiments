@@ -1,25 +1,18 @@
 import express from "express";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import mongoose from "mongoose";
 
 const app = express();
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const publicDir = path.join(__dirname, "public");
+app.use(express.json());
+app.get("/", (_req, res) => res.json({ message: "Node.js + MongoDB container is running" }));
+app.get("/health", (_req, res) => res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" }));
 
-async function sendPage(fileName, res) {
-  try {
-    const html = await readFile(path.join(publicDir, fileName), "utf8");
-    res.status(200).type("html").send(html);
-  } catch (error) {
-    console.error(error.message);
-    res.status(500).send("Unable to load page");
-  }
+const port = process.env.PORT || 3004;
+const mongoUri = process.env.MONGODB_URI || "mongodb://mongo:27017/dockerWorkshop";
+try {
+  await mongoose.connect(mongoUri);
+  console.log("Connected to MongoDB");
+  app.listen(port, "0.0.0.0", () => console.log(`App listening on port ${port}`));
+} catch (error) {
+  console.error("MongoDB connection failed:", error.message);
+  process.exit(1);
 }
-
-app.get("/", (_req, res) => sendPage("index.html", res));
-app.get("/about", (_req, res) => sendPage("about.html", res));
-app.get("/contact", (_req, res) => sendPage("contact.html", res));
-app.use((_req, res) => res.status(404).send("Page not found"));
-
-app.listen(3002, () => console.log("Open http://localhost:3002"));

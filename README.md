@@ -1,18 +1,14 @@
-# Experiment 7: MongoDB Database and Collection Setup
+# Experiment 8: MongoDB CRUD Operations Using mongosh
 
-**Aim:** Install/access MongoDB locally or use MongoDB Atlas, then create `studentDB` and `students`.
+**Aim:** Insert five student documents, query age greater than 20, update age with `$set`, and delete one record.
 
-## Option A — Local MongoDB
-1. Install MongoDB Community Server and MongoDB Shell (`mongosh`) if not already installed.
-2. Start the MongoDB service.
-3. Open a terminal and run `mongosh`.
-4. Copy commands from `setup.js` into the shell.
+## Run
+1. Start MongoDB and open `mongosh`.
+2. Open/copy `crud.js` into mongosh (or run `mongosh < crud.js` from a terminal where the shell is available).
+3. If rerunning, note that the five fixed roll numbers may already exist. Clear only this experiment's test data first if required: `db.students.deleteMany({rollNo: /^ECE10[1-5]$/})`.
 
-## Option B — MongoDB Atlas
-1. Create an Atlas project and a free cluster if available.
-2. Create a database user with a strong password.
-3. Add your current lab IP address to Network Access (avoid unrestricted access for normal use).
-4. Connect using Atlas Shell/Compass and run the commands from `setup.js`.
-
-## Verification
-Run `use studentDB`, `show collections`, and `db.students.find()`. MongoDB creates a database on disk when data is first stored. Capture your own mongosh/Compass evidence in `screenshots/`.
+## Expected verification
+- `insertMany()` inserts five records.
+- `find({age: {$gt: 20}})` returns students older than 20.
+- `updateOne()` changes ECE102 age to 22 using `$set`.
+- `deleteOne()` removes ECE104; four records from this test batch remain (unless the collection already had other records).
